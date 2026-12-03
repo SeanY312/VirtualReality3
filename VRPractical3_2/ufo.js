@@ -342,10 +342,14 @@ fall(){
   this.c.setAttribute("rotation", {x:0, y:this.r, z:0});
   this.time += 1;
   if(this.y <= -1){
-    this.y = 20;
-    this.x = rnd(-75,75);
-    this.z = rnd(-75,75);
-    this.obj.setAttribute("position", {x:this.x, y:20, z:this.z});
+    // this.y = 20;
+    // this.x = rnd(-75,75);
+    // this.z = rnd(-75,75);
+    // this.obj.setAttribute("position", {x:this.x, y:20, z:this.z});
+    this.dy = Math.abs(this.dy);
+  }
+  if(this.y >= 25){
+    this.dy = Math.abs(this.dy) * -1;
   }
   if(this.time % 500 == 0){
     this.dx = (rnd(10,30) - 20) / 10;
