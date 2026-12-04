@@ -13,6 +13,7 @@ class Ufo{
     this.green = green;
     this.blue = blue;
     this.time = 0;
+    this.move = true;
     this.obj = document.createElement("a-entity");
     let orb = document.createElement("a-sphere");
     let disk = document.createElement("a-cone");
@@ -157,6 +158,23 @@ class Ufo{
     light8bottom.setAttribute("radius", 0.25);
     light8bottom.setAttribute("position", {x:-1.41421356237,y:-1.255,z:-1.41421356237});
 
+    rotatingpart.append(light1bottom);
+    rotatingpart.append(light2bottom);
+    rotatingpart.append(light3bottom);
+    rotatingpart.append(light4bottom);
+    rotatingpart.append(light5bottom);
+    rotatingpart.append(light6bottom);
+    rotatingpart.append(light7bottom);
+    rotatingpart.append(light8bottom);
+    rotatingpart.append(light1top);
+    rotatingpart.append(light2top);
+    rotatingpart.append(light3top);
+    rotatingpart.append(light4top);
+    rotatingpart.append(light5top);
+    rotatingpart.append(light6top);
+    rotatingpart.append(light7top);
+    rotatingpart.append(light8top);
+
     alienhead.setAttribute("color", `rgb(${this.red},${this.green},${this.blue})`);
     alienhead.setAttribute("radius","0.5");
     alienhead.setAttribute("position", {x: 0, y: 1, z:0});
@@ -230,6 +248,19 @@ class Ufo{
     alienbottomarm2.setAttribute("height","1");
     alienbottomarm2.setAttribute("rotation", "90 90 45");
 
+    alien.append(alienhead);
+    alien.append(alienshoulder1);
+    alien.append(alienshoulder2);
+    alien.append(alienbody);
+    alien.append(alieneye1);
+    alien.append(alieneyepupil1);
+    alien.append(alieneye2);
+    alien.append(alieneyepupil2);
+    alien.append(alientoparm1);
+    alien.append(alienbottomarm1);
+    alien.append(alientoparm2);
+    alien.append(alienbottomarm2);
+
     back.setAttribute("color","black");
     back.setAttribute("height","1.5");
     back.setAttribute("width","1");
@@ -249,6 +280,9 @@ class Ufo{
     headrest.setAttribute("position",{x:0 , y:-1.25 , z:0.25 });
 
     chair.setAttribute("position",{x:0 , y:0, z:-0.75});
+    chair.append(seat);
+    chair.append(back);
+    chair.append(headrest);
 
     leverbase1.setAttribute("color", "pink");
     leverbase1.setAttribute("width","0.2");
@@ -285,18 +319,6 @@ class Ufo{
     this.obj.append(orb);
     this.obj.append(disk);
     this.obj.append(beam);
-    alien.append(alienhead);
-    alien.append(alienshoulder1);
-    alien.append(alienshoulder2);
-    alien.append(alienbody);
-    alien.append(alieneye1);
-    alien.append(alieneyepupil1);
-    alien.append(alieneye2);
-    alien.append(alieneyepupil2);
-    alien.append(alientoparm1);
-    alien.append(alienbottomarm1);
-    alien.append(alientoparm2);
-    alien.append(alienbottomarm2);
     this.obj.append(alien);
     this.obj.append(leverbase1);
     this.obj.append(leverrod1);
@@ -304,44 +326,64 @@ class Ufo{
     this.obj.append(leverbase2);
     this.obj.append(leverrod2);
     this.obj.append(levertop2);
-    rotatingpart.append(light1bottom);
-    rotatingpart.append(light2bottom);
-    rotatingpart.append(light3bottom);
-    rotatingpart.append(light4bottom);
-    rotatingpart.append(light5bottom);
-    rotatingpart.append(light6bottom);
-    rotatingpart.append(light7bottom);
-    rotatingpart.append(light8bottom);
-    rotatingpart.append(light1top);
-    rotatingpart.append(light2top);
-    rotatingpart.append(light3top);
-    rotatingpart.append(light4top);
-    rotatingpart.append(light5top);
-    rotatingpart.append(light6top);
-    rotatingpart.append(light7top);
-    rotatingpart.append(light8top);
     this.obj.append(rotatingpart);
-    this.c = rotatingpart;
-    
-    chair.append(seat);
-    chair.append(back);
-    chair.append(headrest);
     this.obj.append(chair);
+    
+    // console.log(this.obj);
 
+    this.c = rotatingpart;
+    this.e = document.createElement("a-entity");
+    let orb2 = orb;
+    let disk2 = disk;
+    let alien2 = alien;
+    let leverbase12 = leverbase1;
+    let leverrod12 = leverrod1;
+    let levertop12 = levertop1;
+    let leverbase22 = leverbase2;
+    let leverrod22 = leverrod2;
+    let levertop22 = levertop2;
+    let rotatingpart2 = rotatingpart;
+    let chair2 = chair;
+    this.e.append(orb2);
+    console.log("this.e");
+    console.log(this.e);
+    console.log("this.obj");
+    console.log(this.obj);
+    this.e.append(disk2);
+    this.e.append(alien2);
+    this.e.append(leverbase12);
+    this.e.append(leverrod12);
+    this.e.append(levertop12);
+    this.e.append(leverbase22);
+    this.e.append(leverrod22);
+    this.e.append(levertop22);
+    this.e.append(chair2);
+    this.e.append(rotatingpart2);
+    this.e.setAttribute("position", {x:this.x, y:this.y, z:this.z});
+
+    scene.append(this.e);
     scene.append(this.obj);
+    this.obj.addEventListener("click", ()=>{
+      this.move=false;
+    })
+
   }
 
 fall(){
-  this.y += this.dy;
-  this.x += this.dx;
-  this.z += this.dz;
-  this.r += this.dr;
-  console.log("rotation " + this.r);
-  console.log("time " + this.time);
-  this.obj.setAttribute("position", {x:this.x, y:this.y, z:this.z});
-  this.c.setAttribute("rotation", {x:0, y:this.r, z:0});
-  this.time += 1;
-  if(this.y <= -1){
+  if(this.move){  
+    this.y += this.dy;
+    this.x += this.dx;
+    this.z += this.dz;
+    this.r += this.dr;
+    // console.log("rotation " + this.r);
+    // console.log("time " + this.time);
+    this.obj.setAttribute("position", {x:this.x, y:this.y, z:this.z});
+    this.c.setAttribute("rotation", {x:0, y:this.r, z:0});
+    this.time += 1;
+  }else{
+    
+  }
+  if(this.y <= 0){
     // this.y = 20;
     // this.x = rnd(-75,75);
     // this.z = rnd(-75,75);
