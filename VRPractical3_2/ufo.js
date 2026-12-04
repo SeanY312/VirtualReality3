@@ -9,6 +9,8 @@ class Ufo{
     this.dz = (rnd(10,30) - 20) / 10;
     this.r = 0;
     this.dr = 5;
+    this.r2 = 0;
+    this.dr2 = 10;
     this.red = red;
     this.green = green;
     this.blue = blue;
@@ -332,39 +334,41 @@ class Ufo{
     // console.log(this.obj);
 
     this.c = rotatingpart;
-    this.e = document.createElement("a-entity");
-    let orb2 = orb;
-    let disk2 = disk;
-    let alien2 = alien;
-    let leverbase12 = leverbase1;
-    let leverrod12 = leverrod1;
-    let levertop12 = levertop1;
-    let leverbase22 = leverbase2;
-    let leverrod22 = leverrod2;
-    let levertop22 = levertop2;
-    let rotatingpart2 = rotatingpart;
-    let chair2 = chair;
-    this.e.append(orb2);
-    console.log("this.e");
-    console.log(this.e);
-    console.log("this.obj");
-    console.log(this.obj);
-    this.e.append(disk2);
-    this.e.append(alien2);
-    this.e.append(leverbase12);
-    this.e.append(leverrod12);
-    this.e.append(levertop12);
-    this.e.append(leverbase22);
-    this.e.append(leverrod22);
-    this.e.append(levertop22);
-    this.e.append(chair2);
-    this.e.append(rotatingpart2);
-    this.e.setAttribute("position", {x:this.x, y:this.y, z:this.z});
+    // don't even worry about what I was trying to do here
+    // this.e = document.createElement("a-entity");
+    // let orb2 = orb;
+    // let disk2 = disk;
+    // let alien2 = alien;
+    // let leverbase12 = leverbase1;
+    // let leverrod12 = leverrod1;
+    // let levertop12 = levertop1;
+    // let leverbase22 = leverbase2;
+    // let leverrod22 = leverrod2;
+    // let levertop22 = levertop2;
+    // let rotatingpart2 = rotatingpart;
+    // let chair2 = chair;
+    // this.e.append(orb2);
+    // console.log("this.e");
+    // console.log(this.e);
+    // console.log("this.obj");
+    // console.log(this.obj);
+    // this.e.append(disk2);
+    // this.e.append(alien2);
+    // this.e.append(leverbase12);
+    // this.e.append(leverrod12);
+    // this.e.append(levertop12);
+    // this.e.append(leverbase22);
+    // this.e.append(leverrod22);
+    // this.e.append(levertop22);
+    // this.e.append(chair2);
+    // this.e.append(rotatingpart2);
+    // this.e.setAttribute("position", {x:this.x, y:this.y, z:this.z});
 
-    scene.append(this.e);
+    // scene.append(this.e);
     scene.append(this.obj);
     this.obj.addEventListener("click", ()=>{
       this.move=false;
+      beam.setAttribute("scale", "0 0 0");
     })
 
   }
@@ -380,8 +384,12 @@ fall(){
     this.obj.setAttribute("position", {x:this.x, y:this.y, z:this.z});
     this.c.setAttribute("rotation", {x:0, y:this.r, z:0});
     this.time += 1;
-  }else{
-    
+  }else if(this.move == false && this.dr <= 1000){
+    this.dr *= 1.01;
+    this.dr2 *= 1.01;
+    this.r += this.dr;
+    this.r2 += this.dr2;
+    this.obj.setAttribute("rotation", {x:this.r, y:this.r2, z:this.r});
   }
   if(this.y <= 0){
     // this.y = 20;
