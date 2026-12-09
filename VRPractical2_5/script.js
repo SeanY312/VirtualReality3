@@ -10,6 +10,7 @@
    you chose to put in the maze.  Get Creative!
 */
 let wholemaze,dude;
+let dudes = [];
 let maze = [
   "WW-WWWWWWWWWWWWWWWWWWW",
   "W--WWW---------W--W--W",
@@ -22,7 +23,7 @@ let maze = [
   "W-------W-WW---------W",
   "W-WWWWWWW-WWWWWW-WWW-W",
   "W--------------------W",
-  "WWWWWWWWW-WWWWWWWWWWWW",
+  "WWWWWWWWWDWWWWWWWWWWWW",
 ];
 
 /* Challenge 2
@@ -42,12 +43,16 @@ window.addEventListener("DOMContentLoaded",function() {
       if(char == "W"){
         let wall = new Wall(c,r);
         wholemaze.append(wall);
+      }else if(char == "D"){
+        let dude = new Dude(c - 9,0.75,r - 10);
+        dudes.push(dude);
+        wholemaze.append(dude);
       }
+  loop();
   wholemaze.setAttribute("position", "-18 0 -20");
-  dude = new Dude(0, 0, -2);
-  scene.append(dude);
+  // dude = new Dude(0, 0, -2);
+  // scene.append(dude);
   scene.append(wholemaze);
-  // wholerotate.append(rotatecenter);
     /* Challenge 3
       Choose a technique to traverse the each character in the string.
     */ 
@@ -58,3 +63,10 @@ window.addEventListener("DOMContentLoaded",function() {
   }
 
 }})
+function loop(){
+  for(let dude of dudes){
+    dude.jump();
+  }
+
+  window.requestAnimationFrame(loop);
+}

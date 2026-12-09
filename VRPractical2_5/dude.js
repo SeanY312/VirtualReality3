@@ -3,8 +3,8 @@ class Dude{
     this.x = x;
     this.y = y;
     this.z = z;
-    this.dy = 0.1;
-    this.dz = 0.2;
+    this.dy = 0.0001;
+    this.dz = 0.002;
     this.o = 0;
     this.do = 0.01;
     this.red = 0;
@@ -18,13 +18,13 @@ class Dude{
   }
   jump(){
     this.y += this.dy;
-    this.z += this.dz;
-    if(this.y < 1 || this.y > 2){
+    // this.z += this.dz;
+    if(this.y < 0 || this.y > 2){
       this.dy *= -1;
     }
-    if(this.z < -50 || this.z > 50){
-      this.dz *= -1;
-    }
+    // if(this.z < -50 || this.z > 50){
+    //   this.dz *= -1;
+    // }
     this.red += this.dred;
     if(this.red == 255 || this.red == 0){
       this.dred *= -1;
@@ -32,7 +32,7 @@ class Dude{
 
 
     this.obj.setAttribute("position",{x:this.x,y:this.y,z:this.z});
-    this.obj.setAttribute("scale",{x:4,y:4,z:4});
+    this.obj.setAttribute("scale",{x:1,y:1,z:1});
     this.obj.setAttribute("color", `rgb(${this.red},0,112)`);
   }
 }
