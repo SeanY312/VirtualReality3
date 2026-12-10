@@ -44,7 +44,7 @@ window.addEventListener("DOMContentLoaded",function() {
         let wall = new Wall(c,r);
         wholemaze.append(wall);
       }else if(char == "D"){
-        let dude = new Dude(c - 9,0.75,r - 10);
+        let dude = new Dude(c - 9,0.75,r - 10,0,10);
         dudes.push(dude);
         wholemaze.append(dude);
       }

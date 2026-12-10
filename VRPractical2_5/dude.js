@@ -1,14 +1,17 @@
 class Dude{
-  constructor(x,y,z){
+  constructor(x,y,z,rangex,rangez){
     this.x = x;
     this.y = y;
     this.z = z;
-    this.dy = 0.0001;
+    this.dy = 0.0003;
     this.dz = 0.002;
     this.o = 0;
     this.do = 0.01;
     this.red = 0;
     this.dred = 1;
+    this.rx = rangex;
+    this.rz = rangez;
+    this.yro = 0;
 
     let dudeTemplate = document.getElementById("dudeTemplate");
 
@@ -18,8 +21,15 @@ class Dude{
   }
   jump(){
     this.y += this.dy;
-    // this.z += this.dz;
-    if(this.y < 0 || this.y > 2){
+    if(this.z <= this.z + (0.5 * this.rz) && this.z >= this.z - (0.5 * this.rz)){
+      this.z += this.dz;
+      this.obj.setAttribute("rotation", "180 0 0");
+    }else{
+      this.dz *= -1;
+      this.yro += 1;
+      this.obj.setAttribute("rotation", {x:0, y:this.yro, z:0});
+    }
+    if(this.y < 0.75 || this.y > 2){
       this.dy *= -1;
     }
     // if(this.z < -50 || this.z > 50){
