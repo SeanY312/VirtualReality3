@@ -9,8 +9,8 @@ class Dude{
     this.do = 0.01;
     this.red = 0;
     this.dred = 1;
-    this.rx = rangex;
-    this.rz = rangez;
+    this.rangex = rangex;
+    this.rangez = rangez;
     this.yro = 0;
 
     let dudeTemplate = document.getElementById("dudeTemplate");
@@ -21,11 +21,10 @@ class Dude{
   }
   jump(){
     this.y += this.dy;
-    if(this.z <= this.z + this.rz && this.z >= this.z - this.rz){
+    if(this.z <= (this.z + this.rangez - 10) && this.z >= (this.z - this.rangez - 10)){
       this.z += this.dz;
       this.obj.setAttribute("rotation", "180 0 0");
     }else{
-      console.log("position" + this.x + this.y + this.z);
       this.dz *= -1;
       this.yro += 1;
       this.obj.setAttribute("rotation", {x:0, y:this.yro, z:0});
