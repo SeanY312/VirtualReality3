@@ -21,10 +21,11 @@ class Dude{
   }
   jump(){
     this.y += this.dy;
-    if(this.z <= this.z + (0.5 * this.rz) && this.z >= this.z - (0.5 * this.rz)){
+    if(this.z <= this.z + this.rz && this.z >= this.z - this.rz){
       this.z += this.dz;
       this.obj.setAttribute("rotation", "180 0 0");
     }else{
+      console.log("position" + this.x + this.y + this.z);
       this.dz *= -1;
       this.yro += 1;
       this.obj.setAttribute("rotation", {x:0, y:this.yro, z:0});
@@ -32,9 +33,6 @@ class Dude{
     if(this.y < 0.75 || this.y > 2){
       this.dy *= -1;
     }
-    // if(this.z < -50 || this.z > 50){
-    //   this.dz *= -1;
-    // }
     this.red += this.dred;
     if(this.red == 255 || this.red == 0){
       this.dred *= -1;

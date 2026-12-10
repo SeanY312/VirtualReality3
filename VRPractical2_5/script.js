@@ -9,7 +9,7 @@
    position them in the maze.   In Challenge 3 and 4, you will generate the maze along with any other object 
    you chose to put in the maze.  Get Creative!
 */
-let wholemaze,dude;
+let wholemaze,wall,dude;
 let dudes = [];
 let maze = [
   "WW-WWWWWWWWWWWWWWWWWWW",
@@ -41,18 +41,13 @@ window.addEventListener("DOMContentLoaded",function() {
     for(let c = 0; c < row.length; c++){
       let char = row[c];
       if(char == "W"){
-        let wall = new Wall(c,r);
-        wholemaze.append(wall);
+        wall = new Wall(c - 9,r - 10);
       }else if(char == "D"){
-        let dude = new Dude(c - 9,0.75,r - 10,0,10);
+        dude = new Dude(c - 9,0.75,r - 10,0,10);
         dudes.push(dude);
-        wholemaze.append(dude);
       }
   loop();
   wholemaze.setAttribute("position", "-18 0 -20");
-  // dude = new Dude(0, 0, -2);
-  // scene.append(dude);
-  scene.append(wholemaze);
     /* Challenge 3
       Choose a technique to traverse the each character in the string.
     */ 

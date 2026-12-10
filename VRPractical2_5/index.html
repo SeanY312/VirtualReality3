@@ -10,10 +10,21 @@
       <a-assets>
         <!-- Challenge
              Upload a picture to use as the texture for the walls of your maze if you want
+
         -->
-      <img id="wall" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShyAOaxwUE3lI3vkpR9QuQSmVVa06rm1Yl6v8yknuiXg&s=10">
+             <!-- https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShyAOaxwUE3lI3vkpR9QuQSmVVa06rm1Yl6v8yknuiXg&s=10                                                                     
+             https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR67HGXUQFNrcv0jwcgKD5ElCR0QsVlavFoj7iMTQ5X4A&s=10
+             https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPVWFRA0DD6z72Jhmm5aEaQQXLyTtoc33Irf6Vdjk17gHGs1RCj5r1l-RP&s=10 
+             https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVS2hItcuDOqEeA-0Zl58XCDEwpxVSs9O8eOo7rS6JXQ&s=10
+             https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-SpCXJ3aNte1VtLEwhF9nHqiCCdumXexVeDlpWX6p0ET1UUTWLorOzLeV&s=10
+             https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-bAJ-n4wjqWOTVpgf6_moDvNfWPaKNP7xwWcnjcQ-Hm35rBUxH5rIC8Q&s=10
+             https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYR4d5n4zOpYH9t4P5f6pJd90nV305V79_2pcb4V9ksCIQojc2dpygdjU&s=10
+             
+             -->
+        <img id="wall" crossorigin="anonymous" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPVWFRA0DD6z72Jhmm5aEaQQXLyTtoc33Irf6Vdjk17gHGs1RCj5r1l-RP&s=10">
+        <img id="ground" crossorigin="anonymous" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVS2hItcuDOqEeA-0Zl58XCDEwpxVSs9O8eOo7rS6JXQ&s=10">  
       </a-assets>
-      <a-plane position="0 0 0" rotation="-90 0 0" width="150" height="150" color="#AAFFAA"></a-plane>
+      <a-plane position="0 0 0" rotation="-90 0 0" src="#ground" width="150" height="150" repeat="100 100"></a-plane>
       
       <a-entity id="dudeTemplate" position="-2 -1000 -100">
         <a-sphere position="0 0 0" radius=".5" color="#FF007F"></a-sphere>
