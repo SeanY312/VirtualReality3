@@ -20,10 +20,10 @@ let maze = [
   "W-W-WWWWW-W-WW-WWWWW-W",
   "W-W-----W-W--W-----W-W",
   "W-WWWWWWW-WW-WWWW-WW-W",
-  "W-------W-WW---------W",
+  "W-------WDWW---------W",
   "W-WWWWWWW-WWWWWW-WWW-W",
   "W--------------------W",
-  "WWWWWWWWWDWWWWWWWWWWWW",
+  "WWWWWWWWW-WWWWWWWWWWWW",
 ];
 
 /* Challenge 2
