@@ -1,23 +1,35 @@
 let rnd = (l,u) => Math.random() * (u-l) + l
-let scene, camera, potholes = [];
+let scene, x,z, camera, potholes = [];
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
   camera = document.querySelector("a-camera");
+  camera.drop = false;
   /* Challenge 1
      Add 10 new PotHole at random locations to the potholes array
   */
+ for(let i=0;i<20;i++){
+  x = rnd(-20,20);
+  z = rnd(-20,20);
+  let pothole = new Pothole(x,z);
+  potholes.push(pothole);
+ }
   
-  setTimeout(loop,100);
+  setTimeout(loop,500);
 })
 function loop(){
   /* Challenge 2
      Go through the potholes array.  If the distance between you and a 
      pothole is less than 1.7, set the camera's drop variable to true. 
   */
+ for(let pothole of potholes){
+  if(distance(pothole.obj, camera) < 1.7){
+    camera.drop = true;
+  }
+ }
 
   if(camera.drop){
-    camera.object3D.position.y -= 0.025;
+    camera.object3D.position.y -= 0.25;
   }
  
   window.requestAnimationFrame(loop);
