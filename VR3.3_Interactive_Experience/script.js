@@ -25,6 +25,7 @@ window.addEventListener("DOMContentLoaded",function() {
   bigufo = new BigUfo(0, 100, 0,0,255,0,0);
   // ufo2 = new Ufo(-10,3,0,64,64,128);
   // rocket2 = new Rocket(-10,3,0,255,255,255,0,1,255,0,0);
+  let house = new House(10,10,10,10,10,10);
 
   loop();
 })
