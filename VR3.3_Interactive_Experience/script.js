@@ -2,6 +2,7 @@ let rnd = (l,u) => Math.floor(Math.random()*(u-l) + l);
 let scene,rocket,ufo,bigufo,rocket2;
 let rockets = [];
 let ufos = [];
+let houses = [];
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
@@ -26,6 +27,7 @@ window.addEventListener("DOMContentLoaded",function() {
   // ufo2 = new Ufo(-10,3,0,64,64,128);
   // rocket2 = new Rocket(-10,3,0,255,255,255,0,1,255,0,0);
   let house = new House(10,10,10,10,10,10);
+  houses = [house];
 
   loop();
 })
@@ -36,6 +38,9 @@ function loop(){
   }
   for(ufo of ufos){
     ufo.fall();
+  }
+  for(house of houses){
+    house.work();
   }
   bigufo.fall();
 

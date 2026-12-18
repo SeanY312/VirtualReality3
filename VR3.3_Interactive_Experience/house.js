@@ -7,24 +7,30 @@ class House{
     this.sy = sy;
     this.sz = sz;
     let housetemplate = document.querySelector("#h1");
-    let garageclick = false;
+    this.garageclick = 0;
+    this.doorclick = false;
     this.obj = housetemplate.cloneNode("true");
     console.log(this.obj.getChildren());
     let parts = this.obj.getChildren();
     this.garage = parts[0];
     this.garage.addEventListener("click", ()=>{
-        garageclick = true;
+        this.garageclick = 1;
+    })
+    this.door = parts[23];
+    this.door.addEventListener("click", ()=>{
+        this.doorclick = true;
     })
     this.obj.setAttribute("position", {x: this.x, y:this.y, z:this.z});
     this.obj.setAttribute("scale", {x: this.sx, y:this.sy, z:this.sz});
     scene.append(this.obj);
     }
     work(){
-        if(garageclick){
-            for(let i = 1; i < 90; i ++){
-                this.garage.setAttribute("color", "purple");
+        if(this.garageclick == 1){
+            this.garage.setAttribute("rotation", "90 0 0");
+            }
+        if(this.doorclick){
+            this.door.setAttribute("rotation", "90 0 0");
+            this.door.setAttribute("position", "90 0 0");
             }
         }
-
-    }
 }
