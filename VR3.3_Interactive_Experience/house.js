@@ -26,7 +26,7 @@ class House{
     }
     work(){
         if(this.garageclick == 1){
-            this.garage.setAttribute("rotation", "90 0 0");
+            this.garage.setAttribute("rotation", "-90 0 0");
             }
         if(this.doorclick){
             this.door.setAttribute("rotation", "90 0 0");
