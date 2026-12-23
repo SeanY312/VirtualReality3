@@ -12,7 +12,7 @@ class House{
     this.garagerotatespeed= -0.5;
     this.doorclick = false;
     this.obj = housetemplate.cloneNode("true");
-    // console.log(this.obj.getChildren());
+    console.log(this.obj.getChildren());
     let parts = this.obj.getChildren();
     this.garage = parts[0];
     // this.garage2 = this.garage.getChildren();

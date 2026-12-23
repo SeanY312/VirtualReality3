@@ -204,9 +204,8 @@
         <a-box color="red" opactiy="0.2" position="-1.11 -0.9 -2.8" width="0.8" height="0.25" depth="0.5"></a-box>
       </a-entity>
       <a-entity class="HOUSE" id="h1">
-        <a-entity class="garageentity" position="-0.15 2 -5">
-          <a-box wireframe="true" color="pink" position="0 30 0"></a-box>
-          <a-box class="garagedoor" position="0 0 0" width="9.7" height="2.5" depth="0.25" rotation="-15 0 0" src="#garagedoor" color="white"></a-box>
+        <a-entity class="garageentity" position="-0.15 3 -5">
+          <a-box class="garagedoor" position="0 -1.25 0" width="9.7" height="2.5" depth="0.25" rotation="-15 0 0" src="#garagedoor" color="white"></a-box>
         </a-entity>
         <a-box class="garagefloor" position="0 0 -10" width="10" height="0.01" depth="10.02" src="#concrete" repeat="10 10" color="gray"></a-box>
         <a-box class="leftgaragewall" position="-5 1.5 -9" height="3" width="8" depth="0.01" rotation="0 90 0" src="#garagewall" repeat="5 5"></a-box>
@@ -396,8 +395,12 @@
         <a-box class="leftdoorthing" position="-16.4 1.5 -5.25" height="3" width="0.2" depth="0.51"></a-box>
         <a-box class="rightdoorthing" position="-14.1 1.5 -5.25" height="3" width="0.2" depth="0.51"></a-box>
         <a-box class="topdoorthing" position="-15.25 2.87 -5.0" height="0.25" width="2.1" depth="0.01"></a-box>
-        <a-box class="door" color="red" rotation="0 -60 0" position="-14.8 1.4 -6.25" height="2.8" width="2.5" depth="0.25"></a-box>
-        <a-sphere class="doorknob" position="-15.5 1.4 -7" radius="0.1" color="yellow"></a-sphere>
+        <a-box class="doortogether" position="-15 1.5 -5.5" wireframe="true" color="pink">
+          <a-box class="door" color="red" rotation="0 -60 0" position="" height="2.8" width="2.5" depth="0.25"></a-box>
+          <a-sphere class="doorknob" position="" radius="0.1" color="yellow"></a-sphere>
+        </a-box>
+        <!-- <a-box class="door" color="red" rotation="0 -60 0" position="-14.8 1.4 -6.25" height="2.8" width="2.5" depth="0.25"></a-box>
+          <a-sphere class="doorknob" position="-15.5 1.4 -7" radius="0.1" color="yellow"></a-sphere> -->
         <a-entity class="stairs">
           <a-box width="1" height="0.5" depth="0.4" position="-10 2.75 -14.55"></a-box>
           <a-box width="1" height="0.5" depth="0.8" position="-10 2.25 -14.35"></a-box>
@@ -459,23 +462,22 @@
           <a-box class="leg" width="0.1" depth="0.1" height="0.45" color="brown" position="-6.25 0.225 -9.25"></a-box>
           <a-box class="leg" width="0.1" depth="0.1" height="0.45" color="brown" position="-6.25 0.225 -8.75"></a-box>
         </a-entity>
-      </a-entity>
       <a-box class="floor" width="15" height="0.25" depth="10" position="-18 2.875 -10" repeat="5 5" src="#ceiling"></a-box>
       <a-box class="floor" width="4.25" height="0.25" depth="10" position="-7.375 2.875 -10" repeat="2.5 2.5" src="#ceiling"></a-box>
       <a-box class="floor" width="1" height="0.25" depth="5" position="-10 2.875 -8" repeat="1 1.5" src="#ceiling"></a-box>
       <a-entity class="topfloor" position="0 3 0">
         <a-box class="leftgaragewall" position="-5.124 1.5 -10" height="3" width="10" depth="0.25" rotation="0 90 0" src="#outsidewall"></a-box>
         <a-entity class="frontleftdoorsecondfloor" position="-41.25 0 -25.25" rotation="0 180 0">
-          <a-box class="backwall" position="-22.875 1.5 -20" height="3" color="pink" width="3.75" depth="0.5" repeat="9 3" src="#insidewall"></a-box>
-          <a-box class="backwall" position="-20.5 0.5 -20" height="1" width="1" depth="0.5" repeat="2 1" color="pink" src="#insidewall"></a-box>
+          <a-box class="backwall" position="-22.875 1.5 -20" height="3" width="3.75" depth="0.5" repeat="9 3" src="#insidewall"></a-box>
+          <a-box class="backwall" position="-20.5 0.5 -20" height="1" width="1" depth="0.5" repeat="2 1" src="#insidewall"></a-box>
           <a-box class="backwall" position="-20.5 2.5 -20" height="1" width="1" depth="0.5" repeat="2 1" src="#insidewall"></a-box>
           <a-box class="backwall" position="-19.5 1.5 -20" height="3" width="1" depth="0.5" repeat="2 3" src="#insidewall"></a-box>
-          <a-box class="backwall" position="-22.875 1.5 -20.251" height="3" width="3.75" color="pink" depth="0.005" src="#outsidewall"></a-box>
+          <a-box class="backwall" position="-22.875 1.5 -20.251" height="3" width="3.75" depth="0.005" src="#outsidewall"></a-box>
           <a-box class="backwall" position="-17.375 1.5 -20" height="3" width="3.25" depth="0.5" repeat="6.5 3" src="#insidewall"></a-box>
-          <a-box class="backwall" position="-17.375 1.5 -20.251" height="3" width="3.25" depth="0.005" color="pink" src="#outsidewall"></a-box>
-          <a-box class="backwall" position="-20.5 0.5 -20.01" height="1" width="1" depth="0.5" color="pink" repeat="1 0.333" src="#outsidewall"></a-box>
-          <a-box class="backwall" position="-20.5 2.485 -20.01" color="pink" height="1.1" width="1" depth="0.5" repeat="1 0.367" src="#outsidewall"></a-box>
-          <a-box class="backwall" position="-19.5 1.5 -20.01" color="pink" height="3" width="1" depth="0.5" color="pink" src="#outsidewall"></a-box>
+          <a-box class="backwall" position="-17.375 1.5 -20.251" height="3" width="3.25" depth="0.005" src="#outsidewall"></a-box>
+          <a-box class="backwall" position="-20.5 0.5 -20.01" height="1" width="1" depth="0.5" repeat="1 0.333" src="#outsidewall"></a-box>
+          <a-box class="backwall" position="-20.5 2.485 -20.01" height="1.1" width="1" depth="0.5" repeat="1 0.367" src="#outsidewall"></a-box>
+          <a-box class="backwall" position="-19.5 1.5 -20.01" height="3" width="1" depth="0.5" src="#outsidewall"></a-box>
           <a-box class="backwall" position="-20.95 1.5 -20" height="1" width="0.1" depth="0.55" repeat="20 3" color="brown"></a-box>
           <a-box class="backwall" position="-20.05 1.5 -20" height="1" width="0.1" depth="0.55" repeat="20 3" color="brown"></a-box>
           <a-box class="backwall" position="-20.5 1.5 -20" height="1" width="0.1" depth="0.55" repeat="20 3" color="brown"></a-box>
@@ -488,13 +490,13 @@
           <a-box class="backwall" position="-20.275 1.275 -20" height="0.35" width="0.35" depth="0.5" repeat="20 3" color="#97e3e6" opacity="0.5"></a-box>
         </a-entity>
         <a-entity class="frontrightdoorsecondfloor" position="-29.75 0 -25.25" rotation="0 180 0">
-          <a-box class="backwall" position="-22.875 1.5 -20" color="pink" height="3" width="3.75" depth="0.5" repeat="9 3" src="#insidewall"></a-box>
+          <a-box class="backwall" position="-22.875 1.5 -20" height="3" width="3.75" depth="0.5" repeat="9 3" src="#insidewall"></a-box>
           <a-box class="backwall" position="-20.5 0.5 -20" height="1" width="1" depth="0.5" repeat="2 1" src="#insidewall"></a-box>
           <a-box class="backwall" position="-20.5 2.5 -20" height="1" width="1" depth="0.5" repeat="2 1" src="#insidewall"></a-box>
           <a-box class="backwall" position="-19.5 1.5 -20" height="3" width="1" depth="0.5" repeat="2 3" src="#insidewall"></a-box>
           <a-box class="backwall" position="-22.875 1.5 -20.251" height="3" width="3.75" depth="0.01" src="#outsidewall"></a-box>
           <a-box class="backwall" position="-17.375 1.5 -20" height="3" width="3.25" depth="0.5" repeat="6.5 3" src="#insidewall"></a-box>
-          <a-box class="backwall" position="-17.375 1.5 -20.251" height="3" width="3.25" depth="0.01" color="pink" src="#outsidewall"></a-box>
+          <a-box class="backwall" position="-17.375 1.5 -20.251" height="3" width="3.25" depth="0.01" src="#outsidewall"></a-box>
           <a-box class="backwall" position="-20.5 0.5 -20.01" height="1" width="1" depth="0.5" repeat="1 0.333" src="#outsidewall"></a-box>
           <a-box class="backwall" position="-20.5 2.485 -20.01" height="1.1" width="1" depth="0.5" repeat="1 0.367" src="#outsidewall"></a-box>
           <a-box class="backwall" position="-19.5 1.5 -20.01" height="3" width="1" depth="0.5" src="#outsidewall"></a-box>
@@ -514,7 +516,7 @@
           <a-box class="backwall" position="-20.5 0.5 -20" height="1" width="1" depth="0.5" repeat="2 1" src="#insidewall"></a-box>
           <a-box class="backwall" position="-20.5 2.5 -20" height="1" width="1" depth="0.5" repeat="2 1" src="#insidewall"></a-box>
           <a-box class="backwall" position="-19.5 1.5 -20" height="3" width="1" depth="0.5" repeat="2 3" src="#insidewall"></a-box>
-          <a-box class="backwall" position="-23.5 1.5 -20.251" height="3" width="5" depth="0.01" color="pink" src="#outsidewall"></a-box>
+          <a-box class="backwall" position="-23.5 1.5 -20.251" height="3" width="5" depth="0.01" src="#outsidewall"></a-box>
           <a-box class="backwall" position="-17.375 1.5 -20" height="3" width="3.25" depth="0.5" repeat="6.5 3" src="#insidewall"></a-box>
           <a-box class="backwall" position="-17.375 1.5 -20.251" height="3" width="3.25" depth="0.01" src="#outsidewall"></a-box>
           <a-box class="backwall" position="-20.5 0.5 -20.01" height="1" width="1" depth="0.5" repeat="1 0.333" src="#outsidewall"></a-box>
@@ -595,6 +597,7 @@
         <a-box class="backwall" position="-15.25 1.5 -5.25" height="3" width="2.5" depth="0.5" src="#outsidewall"></a-box>
       </a-entity>
       <a-cylinder color="#8a776e" segments-radial="3" rotation="270 0 0" height="10.8" position="-15 6.5 -10" repeat="2 10 10" scale="12.5 1 1" src="#roof"></a-cylinder>
+      </a-entity>
       <a-entity class="CONVERTIBLE" height="5" width="4" depth="9" position="-2 1.5 0" scale="0.5 0.5 0.5" rotation="0 -15 0">
         <a-box depth="5" width="3" height="0.25" position="0 -1.45 0" color="#96fa78"></a-box>
         <a-box depth="1" width="3" height="1" position="0 -0.85 2" color="#96fa78"></a-box>
@@ -2203,42 +2206,47 @@
       <a-box width="2.1" height="0.1" depth="14" position="-24.75 0.0051 38" repeat="1 14" color="#72c26b" src="#concrete"></a-box>
       <a-sky src="#sky" repeat="5 5"></a-sky>
       <!-- this.obj.getChildren() -->
-<!-- (37) [a-entity.garageentity, 
-          a-box.garagefloor, 
-          a-box.leftgaragewall, 
-          a-box.littleleftgaragewall, 
-          a-box.leftgaragewall, 
-          a-box.littleleftgaragewall, 
-          a-box.leftgaragedoorthing, 
-          a-box.topgaragedoorthing, 
-          a-box.rightgaragewall, 
-          a-box, a-cylinder, 
-          a-entity, 
-          a-entity, 
-          a-entity, 
-          a-entity, 
-          a-entity, 
-          a-entity.frontleftdoor, 
-          a-entity.frontrightdoor, 
-          a-entity.lefthousewall, 
-          a-box, 
-          a-box.leftdoorthing, 
-          a-box.rightdoorthing, 
-          a-box.topdoorthing, 
-          a-box.door, 
-          a-sphere.doorknob, 
-          a-entity.stairs, 
-          a-box.bottomcouch, 
-          a-box.topcouch, 
-          a-box.tv, 
-          a-box, 
-          a-box.table, 
-          a-entity.chair, 
-          a-entity.chair, 
-          a-entity.chair, 
-          a-entity.chair, 
-          a-entity.chair, 
-          a-entity.chair] -->
+<!-- (41) [a-entity.garageentity, 
+ a-box.garagefloor, 
+ a-box.leftgaragewall, 
+ a-box.littleleftgaragewall, 
+ a-box.leftgaragewall, 
+ a-box.littleleftgaragewall, 
+ a-box.leftgaragedoorthing, 
+ a-box.topgaragedoorthing, 
+ a-box.rightgaragewall, 
+ a-box, 
+ a-cylinder, 
+ a-entity, 
+ a-entity, 
+ a-entity, 
+ a-entity, 
+ a-entity, 
+ a-entity.frontleftdoor, 
+ a-entity.frontrightdoor, 
+ a-entity.lefthousewall, 
+ a-box, 
+ a-box.leftdoorthing,
+ a-box.rightdoorthing, 
+ a-box.topdoorthing, 
+ a-box.doortogether, 
+ a-entity.stairs, 
+ a-box.bottomcouch, 
+ a-box.topcouch, 
+ a-box.tv, 
+ a-box, 
+ a-box.table, 
+ a-entity.chair, 
+ a-entity.chair, 
+ a-entity.chair, 
+ a-entity.chair, 
+ a-entity.chair, 
+ a-entity.chair, 
+ a-box.floor, 
+ a-box.floor, 
+ a-box.floor, 
+ a-entity.topfloor, 
+ a-cylinder] -->
 
 
 
